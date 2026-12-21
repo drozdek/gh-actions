@@ -1,0 +1,60 @@
+name: Minify JavaScript
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**/*.js", ".github/workflows/cicd.yml"]
+  pull_request:
+    paths: ["src/**/*.js", ".github/workflows/cicd.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SRC_DIR: src
+  OUT_DIR: dist
+  ESBUILD_VERSION: "0.25.0"
+
+jobs:
+  minify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Install esbuild
+        run: npm install --global "esbuild@$ESBUILD_VERSION"
+
+      - name: Minify
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ ! -d "$SRC_DIR" ]; then
+            echo "::error::Source directory '$SRC_DIR' not found"
+            exit 1
+          fi
+
+          count=0
+          while IFS= read -r -d '' file; do
+            rel="${file#"$SRC_DIR"/}"
+            out="$OUT_DIR/${rel%.js}.min.js"
+            esbuild "$file" --minify --sourcemap --outfile="$out"
+            count=$((count + 1))
+          done < <(find "$SRC_DIR" -type f -name '*.js' ! -name '*.min.js' -print0)
+
+          if [ "$count" -eq 0 ]; then
+            echo "::error::No JavaScript files found in '$SRC_DIR'"
+            exit 1
+          fi
+          echo "Minified $count file(s)"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: minified-js
+          path: ${{ env.OUT_DIR }}
+          if-no-files-found: error
