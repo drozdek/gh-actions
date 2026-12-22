@@ -1,5 +1,6 @@
 var m = require("./f1.js");
 
-console.log(m.fn());
-
-document.title = "this is a document exemplary title ";
+const fn = () => {
+  return "this is a document exemplary title:  ";
+};
+console.log(fn());

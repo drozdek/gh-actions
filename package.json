@@ -6,7 +6,8 @@
   "scripts": {
     "test": "jest",
     "check": "prettier --check src/**/*.js",
-    "write": "prettier --write src/**/*.js"
+    "write": "prettier --write src/**/*.js",
+    "start": "node ./src/index.js"
   },
   "repository": {
     "type": "git",
