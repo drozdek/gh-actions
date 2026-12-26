@@ -2,11 +2,16 @@
   "name": "gh-actions",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.ts",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "test": "jest",
-    "check": "prettier --check src/**/*.js",
-    "write": "prettier --write src/**/*.js"
+    "dev": "tsx watch src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/app.test.ts",
+    "build": "tsc",
+    "start": "node src/server.js"
   },
   "repository": {
     "type": "git",
@@ -18,9 +23,15 @@
   "bugs": {
     "url": "https://github.com/drozdek/gh-actions/issues"
   },
+  "type": "module",
   "homepage": "https://github.com/drozdek/gh-actions#readme",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.13.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
   "dependencies": {
-    "jest": "^27.5.1",
-    "prettier": "^2.5.1"
+    "express": "^5.3.0"
   }
 }
