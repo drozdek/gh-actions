@@ -13,5 +13,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src/app.js", "src/server.js"]
+  "include": ["src/**/*.ts", "src/app.js"]
 }
