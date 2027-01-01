@@ -3,9 +3,9 @@ name: Minify JavaScript
 on:
   push:
     branches: [main]
-    paths: ["src/**/*.js", ".github/workflows/cicd.yml"]
+    paths: ["src/**/*ts", ".github/workflows/cicd.yml"]
   pull_request:
-    paths: ["src/**/*.js", ".github/workflows/cicd.yml"]
+    paths: ["src/**/*.ts", ".github/workflows/cicd.yml"]
   workflow_dispatch:
 
 permissions:
